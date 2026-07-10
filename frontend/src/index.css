@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+
+/* ─── Thoughtverse monochrome ───────────────────────────────────────────
+   One material: black space, white light. Hierarchy comes from opacity,
+   weight, and letter-spacing — never from color. */
+
+:root {
+  --void: #000000;
+  --ink: #f4f4f2;
+  --ink-dim: rgba(244, 244, 242, 0.55);
+  --ink-faint: rgba(244, 244, 242, 0.32);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --glass: rgba(8, 8, 8, 0.72);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--void);
+  color: var(--ink);
+  font-family:
+    'Neue Haas Grotesk', 'Helvetica Neue', 'Inter', -apple-system, 'Segoe UI',
+    system-ui, sans-serif;
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+/* micro-label: the signature typographic element */
+.microlabel {
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* opening title: each letter slams in from deep space, then the whole word docks */
+@keyframes letterDrop {
+  0% {
+    opacity: 0;
+    transform: scale(3.2) translateY(-14px);
+    filter: blur(18px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.letter-drop {
+  animation: letterDrop 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* one soft flash as the last letters land */
+@keyframes titleFlash {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  63% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.title-flash {
+  animation: titleFlash 2.6s ease-out both;
+}
+
+/* the tagline breathes in beneath the title */
+@keyframes taglineIn {
+  0%,
+  55% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.tagline-in {
+  animation: taglineIn 3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* glass panel */
+.pane {
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─── motion ── */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes thinking {
+  0%,
+  80%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-in {
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.breathe {
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+/* A thought's words in flight; .word-condense collapses them into a point of light. */
+.word-flight {
+  scale: 1;
+  transition:
+    scale 0.95s cubic-bezier(0.6, 0, 0.85, 1),
+    opacity 0.95s ease;
+}
+
+.word-condense {
+  scale: 0.05;
+  opacity: 0;
+}
+
+.thinking-dot {
+  animation: thinking 1.2s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .slide-in,
+  .breathe,
+  .thinking-dot {
+    animation: none;
+  }
+}
